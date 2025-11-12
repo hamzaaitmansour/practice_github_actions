@@ -1,13 +1,13 @@
-FROM maven:latest as builder
+# Stage 1: Build the JAR
+FROM maven:latest AS builder
 WORKDIR /app
-COPY pom.xml /app
-COPY src /app/src
-RUN mvn clean package --DignoreTests
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
 
-
-#Stage 2
-
+# Stage 2: Run the JAR
 FROM alpine/java:22-jdk
-COPY app/target/*.jar backend.jar
+WORKDIR /app
+COPY --from=builder /app/target/*.jar backend.jar
 EXPOSE 8080
-CMD ["java","-jar","backend.jar"]
+CMD ["java", "-jar", "backend.jar"]
