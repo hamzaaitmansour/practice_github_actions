@@ -1,0 +1,17 @@
+name: CI Pipeline
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 👇 hadi katjib code men GitHub repo
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # daba l code wla mawjud f runner o n9dro nkhdmo bih
+      - name: Build project
+        run: |
+          echo "Building project..."
+          ls -la
